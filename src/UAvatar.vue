@@ -24,9 +24,7 @@ watch(
   },
 );
 
-const dimension = computed(() =>
-  typeof props.size === 'number' ? props.size : SIZE[props.size],
-);
+const dimension = computed(() => (typeof props.size === 'number' ? props.size : SIZE[props.size]));
 const showImage = computed(() => Boolean(props.src) && !failed.value);
 const hasAlt = computed(() => props.alt.trim().length > 0);
 const fallbackText = computed(() => {
@@ -34,7 +32,9 @@ const fallbackText = computed(() => {
   if (!name) return '';
   return name.length <= 2 ? name : name.slice(-2);
 });
-const sizeClass = computed(() => `u-avatar--${typeof props.size === 'number' ? 'custom' : props.size}`);
+const sizeClass = computed(
+  () => `u-avatar--${typeof props.size === 'number' ? 'custom' : props.size}`,
+);
 const rootAttrs = computed<Record<string, string | boolean>>(() => {
   const attrs: Record<string, string | boolean> = {};
   if (hasAlt.value) {
@@ -97,7 +97,7 @@ const rootStyle = computed(() => ({
 }
 
 .u-avatar--circle {
-  border-radius: 50%;
+  border-radius: var(--uilo-radius-full);
 }
 
 .u-avatar--square {
@@ -122,7 +122,7 @@ const rootStyle = computed(() => ({
   width: calc(var(--uilo-space-2) + var(--uilo-space-1) / 2);
   height: calc(var(--uilo-space-2) + var(--uilo-space-1) / 2);
   border: calc(var(--uilo-space-1) / 2) solid var(--uilo-color-bg-surface);
-  border-radius: 50%;
+  border-radius: var(--uilo-radius-full);
   background: var(--uilo-color-state-success);
 }
 

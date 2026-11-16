@@ -1,6 +1,6 @@
 {
   "name": "@uilo/kit-avatar",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Uilo 前端基础库 UAvatar 头像",
   "type": "module",
   "main": "./dist/index.js",
