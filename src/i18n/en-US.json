@@ -1,0 +1,16 @@
+{
+  "meta.title": "Avatar",
+  "meta.description": "Image avatar with text fallback, sizes, shapes and presence.",
+  "props.src": "Image source; falls back to text or slots when loading fails.",
+  "props.alt": "Alternative text; empty avatars are treated as decorative.",
+  "props.name": "Display name used to derive fallback text (last two characters).",
+  "props.size": "Size token or pixel value.",
+  "props.shape": "Shape.",
+  "props.fit": "Image fit.",
+  "props.status": "Presence dot; omitted when not provided.",
+  "slots.default": "Custom content when no image is shown.",
+  "slots.fallback": "Fallback content when the image is missing or failed.",
+  "slots.status": "Custom presence indicator.",
+  "examples.BasicDemo": "Sizes, shapes and presence",
+  "examples.StatesDemo": "Image, text fallback and custom slots"
+}
