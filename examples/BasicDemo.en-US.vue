@@ -7,10 +7,22 @@ const avatar =
 
 <template>
   <div class="example-row">
-    <UAvatar :src="avatar" :size="72" shape="circle" status="online" alt="Example avatar" />
-    <UAvatar :src="avatar" size="lg" status="busy" alt="Example avatar" />
-    <UAvatar name="Wang" size="md" />
-    <UAvatar name="An" shape="square" status="offline" alt="An" />
+    <section class="demo-item">
+      <h3 class="demo-item__title">Example avatar</h3>
+      <UAvatar :src="avatar" :size="72" shape="circle" status="online" alt="Example avatar" />
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">Example avatar 2</h3>
+      <UAvatar :src="avatar" size="lg" status="busy" alt="Example avatar" />
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">Medium size</h3>
+      <UAvatar name="Wang" size="md" />
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">Text avatar</h3>
+      <UAvatar name="An" shape="square" status="offline" alt="An" />
+    </section>
   </div>
 </template>
 
@@ -20,5 +32,20 @@ const avatar =
   flex-wrap: wrap;
   align-items: center;
   gap: var(--uilo-space-4);
+}
+
+.demo-item {
+  display: grid;
+  justify-items: start;
+  flex: 1 1 100%;
+  gap: var(--uilo-space-2);
+  min-width: 0;
+}
+
+.demo-item__title {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-13);
+  font-weight: var(--uilo-font-weight-medium);
 }
 </style>

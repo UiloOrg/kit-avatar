@@ -73,4 +73,5 @@ const avatar =
 ## 示例
 
 - `BasicDemo.vue`：基础用法
+- `FeaturesDemo.vue`：FeaturesDemo
 - `StatesDemo.vue`：状态

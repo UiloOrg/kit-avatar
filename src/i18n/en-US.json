@@ -12,5 +12,6 @@
   "slots.fallback": "Fallback content when the image is missing or failed.",
   "slots.status": "Custom presence indicator.",
   "examples.BasicDemo": "Sizes, shapes and presence",
-  "examples.StatesDemo": "Image, text fallback and custom slots"
+  "examples.StatesDemo": "Image, text fallback and custom slots",
+  "examples.FeaturesDemo": "Image fit"
 }

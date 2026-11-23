@@ -7,11 +7,20 @@ const avatar =
 
 <template>
   <div class="example-stack">
-    <UAvatar :src="avatar" size="lg" alt="示例头像" />
-    <UAvatar name="王小明" size="lg" />
-    <UAvatar size="lg" alt="自定义内容">
-      <UAvatar name="内" size="sm" />
-    </UAvatar>
+    <section class="demo-item">
+      <h3 class="demo-item__title">基础头像</h3>
+      <UAvatar :src="avatar" size="lg" alt="示例头像" />
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">大尺寸</h3>
+      <UAvatar name="王小明" size="lg" />
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">自定义内容</h3>
+      <UAvatar size="lg" alt="自定义内容">
+        <UAvatar name="内" size="sm" />
+      </UAvatar>
+    </section>
   </div>
 </template>
 
@@ -21,5 +30,20 @@ const avatar =
   flex-wrap: wrap;
   align-items: center;
   gap: var(--uilo-space-4);
+}
+
+.demo-item {
+  display: grid;
+  justify-items: start;
+  flex: 1 1 100%;
+  gap: var(--uilo-space-2);
+  min-width: 0;
+}
+
+.demo-item__title {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-13);
+  font-weight: var(--uilo-font-weight-medium);
 }
 </style>

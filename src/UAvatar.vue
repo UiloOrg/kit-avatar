@@ -88,8 +88,8 @@ const rootStyle = computed(() => ({
   align-items: center;
   justify-content: center;
   overflow: visible;
-  background: var(--uilo-color-bg-accent);
-  color: var(--uilo-color-text-inverse);
+  background: var(--uilo-color-brand-600);
+  color: var(--uilo-color-white);
   font-size: var(--uilo-font-size-13);
   font-weight: var(--uilo-font-weight-medium);
   line-height: var(--uilo-line-height-none);

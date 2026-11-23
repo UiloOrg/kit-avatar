@@ -73,4 +73,5 @@ const avatar =
 ## Examples
 
 - `BasicDemo.en-US.vue`: Sizes, shapes and presence
+- `FeaturesDemo.en-US.vue`: Image fit
 - `StatesDemo.en-US.vue`: Image, text fallback and custom slots
