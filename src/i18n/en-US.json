@@ -4,7 +4,7 @@
   "props.src": "Image source; falls back to text or slots when loading fails.",
   "props.alt": "Alternative text; empty avatars are treated as decorative.",
   "props.name": "Display name used to derive fallback text (last two characters).",
-  "props.size": "Size token or pixel value.",
+  "props.size": "Size token or pixel value; falls back to the global config, then md.",
   "props.shape": "Shape.",
   "props.fit": "Image fit.",
   "props.status": "Presence dot; omitted when not provided.",

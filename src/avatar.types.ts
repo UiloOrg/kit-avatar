@@ -28,9 +28,9 @@ export interface Props {
    */
   name?: string;
   /**
-   * 尺寸档位或像素值。
+   * 尺寸档位或像素值；档位未传入时跟随全局配置，未配置回退 md。
    * @default 'md'
-   * @en Size token or pixel value.
+   * @en Size token or pixel value; falls back to the global config, then md.
    */
   size?: AvatarSize | number;
   /**
