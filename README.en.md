@@ -1,22 +1,19 @@
 # UAvatar Avatar
 
-> Auto-generated. Edit TSDoc in `src/*.types.ts` or `src/meta.ts`, then run `pnpm docs:gen`.
+[简体中文](https://github.com/UiloOrg/kit-avatar/blob/main/README.md) | English
+
+> Auto-generated. Edit TSDoc in `src/*.types.ts` (or the component `<script>` block) or `src/meta.ts`, then run `pnpm docs:gen`.
 
 Image avatar with text fallback, sizes, shapes and presence.
 
 - Category：Basic
 - Since：0.1.0
+- Repository：[UiloOrg/kit-avatar](https://github.com/UiloOrg/kit-avatar)
 
 ## Install
 
 ```bash
 pnpm add @uilo/kit-avatar
-```
-
-Import styles：
-
-```ts
-import '@uilo/kit-avatar/style.css';
 ```
 
 ## Usage
@@ -31,10 +28,22 @@ const avatar =
 
 <template>
   <div class="example-row">
-    <UAvatar :src="avatar" :size="72" shape="circle" status="online" alt="Example avatar" />
-    <UAvatar :src="avatar" size="lg" status="busy" alt="Example avatar" />
-    <UAvatar name="Wang" size="md" />
-    <UAvatar name="An" shape="square" status="offline" alt="An" />
+    <section class="demo-item">
+      <h3 class="demo-item__title">Example avatar</h3>
+      <UAvatar :src="avatar" :size="72" shape="circle" status="online" alt="Example avatar" />
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">Example avatar 2</h3>
+      <UAvatar :src="avatar" size="lg" status="busy" alt="Example avatar" />
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">Medium size</h3>
+      <UAvatar name="Wang" size="md" />
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">Text avatar</h3>
+      <UAvatar name="An" shape="square" status="offline" alt="An" />
+    </section>
   </div>
 </template>
 
@@ -45,33 +54,82 @@ const avatar =
   align-items: center;
   gap: var(--uilo-space-4);
 }
+
+.demo-item {
+  display: grid;
+  justify-items: start;
+  flex: 1 1 100%;
+  gap: var(--uilo-space-2);
+  min-width: 0;
+}
+
+.demo-item__title {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-13);
+  font-weight: var(--uilo-font-weight-medium);
+}
 </style>
 ```
-
-## API
-
-### Props
-
-| Prop      | Type           | Default    | Description                                                      |
-| --------- | -------------- | ---------- | ---------------------------------------------------------------- |
-| `src?`    | `string`       | `—`        | Image source; falls back to text or slots when loading fails.    |
-| `alt?`    | `string`       | `—`        | Alternative text; empty avatars are treated as decorative.       |
-| `name?`   | `string`       | `—`        | Display name used to derive fallback text (last two characters). |
-| `size?`   | `AvatarSize    | number`    | `'md'`                                                           | Size token or pixel value. |
-| `shape?`  | `AvatarShape`  | `'circle'` | Shape.                                                           |
-| `fit?`    | `AvatarFit`    | `'cover'`  | Image fit.                                                       |
-| `status?` | `AvatarStatus` | `—`        | Presence dot; omitted when not provided.                         |
-
-### Slots
-
-| Slot       | Description                                           |
-| ---------- | ----------------------------------------------------- |
-| `default`  | Custom content when no image is shown.                |
-| `fallback` | Fallback content when the image is missing or failed. |
-| `status`   | Custom presence indicator.                            |
 
 ## Examples
 
 - `BasicDemo.en-US.vue`: Sizes, shapes and presence
 - `FeaturesDemo.en-US.vue`: Image fit
 - `StatesDemo.en-US.vue`: Image, text fallback and custom slots
+
+## API
+
+### Props
+
+| Prop      | Type                   | Default    | Description                                                          |
+| --------- | ---------------------- | ---------- | -------------------------------------------------------------------- |
+| `src?`    | `string`               | `—`        | Image source; falls back to text or slots when loading fails.        |
+| `alt?`    | `string`               | `—`        | Alternative text; empty avatars are treated as decorative.           |
+| `name?`   | `string`               | `—`        | Display name used to derive fallback text (last two characters).     |
+| `size?`   | `AvatarSize \| number` | `'md'`     | Size token or pixel value; falls back to the global config, then md. |
+| `shape?`  | `AvatarShape`          | `'circle'` | Shape.                                                               |
+| `fit?`    | `AvatarFit`            | `'cover'`  | Image fit.                                                           |
+| `status?` | `AvatarStatus`         | `—`        | Presence dot; omitted when not provided.                             |
+
+### Slots
+
+| Slot       | Payload | Description                                           |
+| ---------- | ------- | ----------------------------------------------------- |
+| `default`  | —       | Custom content when no image is shown.                |
+| `fallback` | —       | Fallback content when the image is missing or failed. |
+| `status`   | —       | Custom presence indicator.                            |
+
+### Type definitions
+
+#### `AvatarSize`
+
+头像尺寸档位，对应 32 / 40 / 56px。
+
+```ts
+'sm' | 'md' | 'lg';
+```
+
+#### `AvatarShape`
+
+头像形状。
+
+```ts
+'circle' | 'square';
+```
+
+#### `AvatarFit`
+
+图片填充方式。
+
+```ts
+'cover' | 'contain' | 'fill' | 'none';
+```
+
+#### `AvatarStatus`
+
+头像在线状态。
+
+```ts
+'online' | 'offline' | 'busy';
+```

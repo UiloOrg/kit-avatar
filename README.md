@@ -1,22 +1,19 @@
 # UAvatar 头像
 
-> 自动生成，请修改 `src/*.types.ts` 的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
+简体中文 | [English](https://github.com/UiloOrg/kit-avatar/blob/main/README.en.md)
+
+> 自动生成，请修改 `src/*.types.ts`（或组件 `<script>` 块）的 TSDoc 或 `src/meta.ts` 后运行 `pnpm docs:gen`。
 
 图片头像与文字回退，支持尺寸、形状与在线状态。
 
 - 分类：基础
 - 起始版本：0.1.0
+- 仓库：[UiloOrg/kit-avatar](https://github.com/UiloOrg/kit-avatar)
 
 ## 安装
 
 ```bash
 pnpm add @uilo/kit-avatar
-```
-
-按需引入样式：
-
-```ts
-import '@uilo/kit-avatar/style.css';
 ```
 
 ## 使用
@@ -31,10 +28,22 @@ const avatar =
 
 <template>
   <div class="example-row">
-    <UAvatar :src="avatar" :size="72" shape="circle" status="online" alt="示例头像" />
-    <UAvatar :src="avatar" size="lg" status="busy" alt="示例头像" />
-    <UAvatar name="王小明" size="md" />
-    <UAvatar name="An" shape="square" status="offline" alt="An" />
+    <section class="demo-item">
+      <h3 class="demo-item__title">基础头像</h3>
+      <UAvatar :src="avatar" :size="72" shape="circle" status="online" alt="示例头像" />
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">尺寸</h3>
+      <UAvatar :src="avatar" size="lg" status="busy" alt="示例头像" />
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">中等尺寸</h3>
+      <UAvatar name="王小明" size="md" />
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">文本头像</h3>
+      <UAvatar name="An" shape="square" status="offline" alt="An" />
+    </section>
   </div>
 </template>
 
@@ -45,33 +54,82 @@ const avatar =
   align-items: center;
   gap: var(--uilo-space-4);
 }
+
+.demo-item {
+  display: grid;
+  justify-items: start;
+  flex: 1 1 100%;
+  gap: var(--uilo-space-2);
+  min-width: 0;
+}
+
+.demo-item__title {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-13);
+  font-weight: var(--uilo-font-weight-medium);
+}
 </style>
 ```
+
+## 示例
+
+- `BasicDemo.vue`：基础用法
+- `FeaturesDemo.vue`：图片填充方式
+- `StatesDemo.vue`：状态
 
 ## API
 
 ### 属性
 
-| 属性      | 类型           | 默认值     | 说明                                               |
-| --------- | -------------- | ---------- | -------------------------------------------------- |
-| `src?`    | `string`       | `—`        | 图片地址；加载失败时回退到文字或插槽。             |
-| `alt?`    | `string`       | `—`        | 图片替代文本；为空时整块按装饰性内容处理。         |
-| `name?`   | `string`       | `—`        | 显示名称，用于无图时生成回退文字（取名称后两字）。 |
-| `size?`   | `AvatarSize    | number`    | `'md'`                                             | 尺寸档位或像素值。 |
-| `shape?`  | `AvatarShape`  | `'circle'` | 形状。                                             |
-| `fit?`    | `AvatarFit`    | `'cover'`  | 图片填充方式。                                     |
-| `status?` | `AvatarStatus` | `—`        | 在线状态点；不传时不渲染。                         |
+| 属性      | 类型                   | 默认值     | 说明                                                        |
+| --------- | ---------------------- | ---------- | ----------------------------------------------------------- |
+| `src?`    | `string`               | `—`        | 图片地址；加载失败时回退到文字或插槽。                      |
+| `alt?`    | `string`               | `—`        | 图片替代文本；为空时整块按装饰性内容处理。                  |
+| `name?`   | `string`               | `—`        | 显示名称，用于无图时生成回退文字（取名称后两字）。          |
+| `size?`   | `AvatarSize \| number` | `'md'`     | 尺寸档位或像素值；档位未传入时跟随全局配置，未配置回退 md。 |
+| `shape?`  | `AvatarShape`          | `'circle'` | 形状。                                                      |
+| `fit?`    | `AvatarFit`            | `'cover'`  | 图片填充方式。                                              |
+| `status?` | `AvatarStatus`         | `—`        | 在线状态点；不传时不渲染。                                  |
 
 ### 插槽
 
-| 插槽       | 说明                         |
-| ---------- | ---------------------------- |
-| `default`  | 无图片时的自定义内容。       |
-| `fallback` | 图片失败或缺失时的回退内容。 |
-| `status`   | 自定义状态点。               |
+| 插槽       | 参数 | 说明                         |
+| ---------- | ---- | ---------------------------- |
+| `default`  | —    | 无图片时的自定义内容。       |
+| `fallback` | —    | 图片失败或缺失时的回退内容。 |
+| `status`   | —    | 自定义状态点。               |
 
-## 示例
+### 类型定义
 
-- `BasicDemo.vue`：基础用法
-- `FeaturesDemo.vue`：FeaturesDemo
-- `StatesDemo.vue`：状态
+#### `AvatarSize`
+
+头像尺寸档位，对应 32 / 40 / 56px。
+
+```ts
+'sm' | 'md' | 'lg';
+```
+
+#### `AvatarShape`
+
+头像形状。
+
+```ts
+'circle' | 'square';
+```
+
+#### `AvatarFit`
+
+图片填充方式。
+
+```ts
+'cover' | 'contain' | 'fill' | 'none';
+```
+
+#### `AvatarStatus`
+
+头像在线状态。
+
+```ts
+'online' | 'offline' | 'busy';
+```
