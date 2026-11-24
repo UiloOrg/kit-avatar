@@ -1,3 +1,5 @@
+import { UiloConfigProvider } from '@uilo/kit-config';
+import { h } from 'vue';
 import { mount } from '@vue/test-utils';
 import { describe, expect, it } from 'vitest';
 
@@ -63,5 +65,15 @@ describe('UAvatar', () => {
     });
     expect(wrapper.text()).toContain('无图');
     expect(wrapper.text()).toContain('自定义状态');
+  });
+
+  it('未显式传 size 时跟随全局配置', () => {
+    const wrapper = mount(UiloConfigProvider, {
+      props: { config: { size: 'lg' } },
+      slots: { default: () => h(UAvatar) },
+    });
+    const root = wrapper.find('.u-avatar');
+    expect(root.classes()).toContain('u-avatar--lg');
+    expect(root.attributes('style')).toContain('56px');
   });
 });

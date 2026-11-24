@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useComponentSize } from '@uilo/kit-config';
 import { computed, ref, watch } from 'vue';
 
 import type { Props, Slots } from './avatar.types';
@@ -7,7 +8,6 @@ const props = withDefaults(defineProps<Props>(), {
   src: '',
   alt: '',
   name: '',
-  size: 'md',
   shape: 'circle',
   fit: 'cover',
   status: undefined,
@@ -15,6 +15,7 @@ const props = withDefaults(defineProps<Props>(), {
 defineSlots<Slots>();
 
 const SIZE = { sm: 32, md: 40, lg: 56 } as const;
+const size = useComponentSize(props as unknown as { size?: string }, ['sm', 'md', 'lg']);
 
 const failed = ref(false);
 watch(
@@ -24,7 +25,7 @@ watch(
   },
 );
 
-const dimension = computed(() => (typeof props.size === 'number' ? props.size : SIZE[props.size]));
+const dimension = computed(() => (typeof props.size === 'number' ? props.size : SIZE[size.value]));
 const showImage = computed(() => Boolean(props.src) && !failed.value);
 const hasAlt = computed(() => props.alt.trim().length > 0);
 const fallbackText = computed(() => {
@@ -33,7 +34,7 @@ const fallbackText = computed(() => {
   return name.length <= 2 ? name : name.slice(-2);
 });
 const sizeClass = computed(
-  () => `u-avatar--${typeof props.size === 'number' ? 'custom' : props.size}`,
+  () => `u-avatar--${typeof props.size === 'number' ? 'custom' : size.value}`,
 );
 const rootAttrs = computed<Record<string, string | boolean>>(() => {
   const attrs: Record<string, string | boolean> = {};
