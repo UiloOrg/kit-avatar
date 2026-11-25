@@ -1,3 +1,5 @@
 {
+  "meta.title": "头像",
+  "meta.description": "图片头像与文字回退，支持尺寸、形状与在线状态。",
   "examples.FeaturesDemo": "图片填充方式"
 }

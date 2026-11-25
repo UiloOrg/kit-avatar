@@ -6,4 +6,4 @@ export type {
   AvatarShape,
   AvatarSize,
   AvatarStatus,
-} from './avatar.types';
+} from './UAvatar.vue';
