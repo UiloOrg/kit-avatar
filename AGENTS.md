@@ -8,7 +8,7 @@
 
 - 包名：`@uilo/kit-avatar`
 - 组件：`UAvatar`，分类：`basic`
-- 文档：`README.md` / `README.en.md` 由 `pnpm docs:gen` 生成，禁止手改。
+- 文档：`README.md`（英文）/ `README.zh-CN.md`（中文） 由 `pnpm docs:gen` 生成，禁止手改。
 
 ## 命令
 
