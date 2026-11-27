@@ -9,6 +9,7 @@
 - 分类：基础
 - 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-avatar](https://github.com/UiloOrg/kit-avatar)
+- 文档：[uilo.dev/zh-CN/components/avatar](https://uilo.dev/zh-CN/components/avatar)
 
 ## 安装
 
@@ -17,6 +18,14 @@ pnpm add @uilo/kit-avatar
 ```
 
 ## 使用
+
+```ts
+import { UAvatar } from '@uilo/kit-avatar';
+```
+
+## 示例
+
+### 基础用法
 
 ```vue
 <script setup lang="ts">
@@ -72,11 +81,74 @@ const avatar =
 </style>
 ```
 
-## 示例
+### 图片填充方式
 
-- `BasicDemo.vue`：基础用法
-- `FeaturesDemo.vue`：图片填充方式
-- `StatesDemo.vue`：状态
+```vue
+<script setup lang="ts">
+import { UAvatar } from '@uilo/kit-avatar';
+
+const image =
+  'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Crect width=%2240%22 height=%2240%22 fill=%22%234F7CFF%22/%3E%3Ccircle cx=%2220%22 cy=%2216%22 r=%227%22 fill=%22white%22/%3E%3Cpath d=%22M8 36c2-8 8-11 12-11s10 3 12 11%22 fill=%22white%22/%3E%3C/svg%3E';
+</script>
+
+<template>
+  <UAvatar :src="image" alt="示例头像" name="示例用户" fit="contain" />
+</template>
+```
+
+### 状态
+
+```vue
+<script setup lang="ts">
+import { UAvatar } from '@uilo/kit-avatar';
+
+const avatar =
+  'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80"><rect width="80" height="80" fill="%2322C55E"/><circle cx="40" cy="32" r="14" fill="white"/><rect x="18" y="50" width="44" height="22" rx="11" fill="white"/></svg>';
+</script>
+
+<template>
+  <div class="example-stack">
+    <section class="demo-item">
+      <h3 class="demo-item__title">基础头像</h3>
+      <UAvatar :src="avatar" size="lg" alt="示例头像" />
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">大尺寸</h3>
+      <UAvatar name="王小明" size="lg" />
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">自定义内容</h3>
+      <UAvatar size="lg" alt="自定义内容">
+        <UAvatar name="内" size="sm" />
+      </UAvatar>
+    </section>
+  </div>
+</template>
+
+<style scoped>
+.example-stack {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--uilo-space-4);
+}
+
+.demo-item {
+  display: grid;
+  justify-items: start;
+  flex: 1 1 100%;
+  gap: var(--uilo-space-2);
+  min-width: 0;
+}
+
+.demo-item__title {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-13);
+  font-weight: var(--uilo-font-weight-medium);
+}
+</style>
+```
 
 ## API
 

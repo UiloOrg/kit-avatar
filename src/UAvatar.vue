@@ -1,14 +1,26 @@
 <script lang="ts">
-/** 头像尺寸档位，对应 32 / 40 / 56px。 */
+/**
+ * 头像尺寸档位，对应 32 / 40 / 56px。
+ * @en Avatar size, corresponding to 32 / 40 / 56px.
+ */
 export type AvatarSize = 'sm' | 'md' | 'lg';
 
-/** 头像形状。 */
+/**
+ * 头像形状。
+ * @en Avatar shape.
+ */
 export type AvatarShape = 'circle' | 'square';
 
-/** 头像在线状态。 */
+/**
+ * 头像在线状态。
+ * @en Avatar online status.
+ */
 export type AvatarStatus = 'online' | 'offline' | 'busy';
 
-/** 图片填充方式。 */
+/**
+ * 图片填充方式。
+ * @en Image fit.
+ */
 export type AvatarFit = 'cover' | 'contain' | 'fill' | 'none';
 
 /** 头像属性。 */
