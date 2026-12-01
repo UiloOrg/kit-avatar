@@ -25,7 +25,7 @@ import { UAvatar } from '@uilo/kit-avatar';
 
 ## 示例
 
-### 基础用法
+### 尺寸、形状与在线状态
 
 ```vue
 <script setup lang="ts">
@@ -81,7 +81,7 @@ const avatar =
 </style>
 ```
 
-### 图片填充方式
+### 图片填充与回退
 
 ```vue
 <script setup lang="ts">
@@ -92,11 +92,48 @@ const image =
 </script>
 
 <template>
-  <UAvatar :src="image" alt="示例头像" name="示例用户" fit="contain" />
+  <div class="example-stack">
+    <section class="demo-item">
+      <h3 class="demo-item__title">图片填充</h3>
+      <UAvatar :src="image" alt="示例头像" name="示例用户" fit="contain" />
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">加载失败回退</h3>
+      <UAvatar src="/broken.png" name="示例用户" alt="示例用户" />
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">alt 首字母回退</h3>
+      <UAvatar src="/broken.png" alt="Ada Lovelace" />
+    </section>
+  </div>
 </template>
+
+<style scoped>
+.example-stack {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--uilo-space-4);
+}
+
+.demo-item {
+  display: grid;
+  justify-items: start;
+  flex: 1 1 100%;
+  gap: var(--uilo-space-2);
+  min-width: 0;
+}
+
+.demo-item__title {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-13);
+  font-weight: var(--uilo-font-weight-medium);
+}
+</style>
 ```
 
-### 状态
+### 图片、文字回退与自定义插槽
 
 ```vue
 <script setup lang="ts">
@@ -154,15 +191,26 @@ const avatar =
 
 ### 属性
 
-| 属性      | 类型                   | 默认值     | 说明                                                        |
-| --------- | ---------------------- | ---------- | ----------------------------------------------------------- |
-| `src?`    | `string`               | `—`        | 图片地址；加载失败时回退到文字或插槽。                      |
-| `alt?`    | `string`               | `—`        | 图片替代文本；为空时整块按装饰性内容处理。                  |
-| `name?`   | `string`               | `—`        | 显示名称，用于无图时生成回退文字（取名称后两字）。          |
-| `size?`   | `AvatarSize \| number` | `'md'`     | 尺寸档位或像素值；档位未传入时跟随全局配置，未配置回退 md。 |
-| `shape?`  | `AvatarShape`          | `'circle'` | 形状。                                                      |
-| `fit?`    | `AvatarFit`            | `'cover'`  | 图片填充方式。                                              |
-| `status?` | `AvatarStatus`         | `—`        | 在线状态点；不传时不渲染。                                  |
+| 属性           | 类型                                     | 默认值     | 说明                                                        |
+| -------------- | ---------------------------------------- | ---------- | ----------------------------------------------------------- |
+| `src?`         | `string`                                 | `—`        | 图片地址；加载失败时回退到文字或插槽。                      |
+| `srcset?`      | `string`                                 | `—`        | 响应式图片候选集。                                          |
+| `sizes?`       | `string`                                 | `—`        | 响应式图片尺寸提示。                                        |
+| `draggable?`   | `boolean`                                | `—`        | 是否允许拖拽图片。                                          |
+| `crossOrigin?` | `'anonymous' \| 'use-credentials' \| ''` | `—`        | 图片跨域策略。                                              |
+| `loading?`     | `'eager' \| 'lazy'`                      | `—`        | 图片加载优先级。                                            |
+| `alt?`         | `string`                                 | `—`        | 图片替代文本；为空时整块按装饰性内容处理。                  |
+| `name?`        | `string`                                 | `—`        | 显示名称，用于无图时生成回退文字（取名称后两字）。          |
+| `size?`        | `AvatarSize \| number`                   | `'md'`     | 尺寸档位或像素值；档位未传入时跟随全局配置，未配置回退 md。 |
+| `shape?`       | `AvatarShape`                            | `'circle'` | 形状。                                                      |
+| `fit?`         | `AvatarFit`                              | `'cover'`  | 图片填充方式。                                              |
+| `status?`      | `AvatarStatus`                           | `—`        | 在线状态点；不传时不渲染。                                  |
+
+### 事件
+
+| 事件    | 参数             | 说明                 |
+| ------- | ---------------- | -------------------- |
+| `error` | `[event: Event]` | 图片加载失败时触发。 |
 
 ### 插槽
 

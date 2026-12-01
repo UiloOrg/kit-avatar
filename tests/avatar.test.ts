@@ -10,7 +10,9 @@ const image = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" /
 describe('UAvatar', () => {
   it('渲染图片并按 alt 暴露可访问名称', () => {
     const wrapper = mount(UAvatar, { props: { src: image, alt: '张三' } });
-    expect(wrapper.find('img').exists()).toBe(true);
+    const img = wrapper.find('img');
+    expect(img.exists()).toBe(true);
+    expect(img.attributes('alt')).toBe('');
     expect(wrapper.attributes('role')).toBe('img');
     expect(wrapper.attributes('aria-label')).toBe('张三');
     expect(wrapper.attributes('aria-hidden')).toBeUndefined();
@@ -36,6 +38,32 @@ describe('UAvatar', () => {
     await wrapper.find('img').trigger('error');
     expect(wrapper.find('img').exists()).toBe(false);
     expect(wrapper.find('.u-avatar__text').text()).toBe('陈晨');
+  });
+
+  it('无名称时使用 alt 首字母回退，并触发 error 事件', async () => {
+    const wrapper = mount(UAvatar, { props: { src: '/broken.png', alt: 'Ada Lovelace' } });
+    await wrapper.find('img').trigger('error');
+    expect(wrapper.find('.u-avatar__text').text()).toBe('A');
+    expect(wrapper.emitted('error')).toHaveLength(1);
+  });
+
+  it('图片属性透传到内部 img', () => {
+    const wrapper = mount(UAvatar, {
+      props: {
+        src: image,
+        srcset: `${image} 1x`,
+        sizes: '40px',
+        draggable: false,
+        crossOrigin: 'anonymous',
+        loading: 'lazy',
+      },
+    });
+    const img = wrapper.find('img');
+    expect(img.attributes('srcset')).toBe(`${image} 1x`);
+    expect(img.attributes('sizes')).toBe('40px');
+    expect(img.attributes('draggable')).toBe('false');
+    expect(img.attributes('crossorigin')).toBe('anonymous');
+    expect(img.attributes('loading')).toBe('lazy');
   });
 
   it('尺寸档位映射到 32 / 40 / 56px，也支持像素值', () => {

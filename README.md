@@ -81,7 +81,7 @@ const avatar =
 </style>
 ```
 
-### Image fit
+### Image fit and fallback
 
 ```vue
 <script setup lang="ts">
@@ -92,8 +92,45 @@ const image =
 </script>
 
 <template>
-  <UAvatar :src="image" alt="Sample avatar" name="Sample user" fit="contain" />
+  <div class="example-stack">
+    <section class="demo-item">
+      <h3 class="demo-item__title">Image fit</h3>
+      <UAvatar :src="image" alt="Sample avatar" name="Sample user" fit="contain" />
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">Load error fallback</h3>
+      <UAvatar src="/broken.png" name="Sample user" alt="Sample user" />
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">Alt initial fallback</h3>
+      <UAvatar src="/broken.png" alt="Ada Lovelace" />
+    </section>
+  </div>
 </template>
+
+<style scoped>
+.example-stack {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--uilo-space-4);
+}
+
+.demo-item {
+  display: grid;
+  justify-items: start;
+  flex: 1 1 100%;
+  gap: var(--uilo-space-2);
+  min-width: 0;
+}
+
+.demo-item__title {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-13);
+  font-weight: var(--uilo-font-weight-medium);
+}
+</style>
 ```
 
 ### Image, text fallback and custom slots
@@ -154,15 +191,26 @@ const avatar =
 
 ### Props
 
-| Prop      | Type                   | Default    | Description                                                          |
-| --------- | ---------------------- | ---------- | -------------------------------------------------------------------- |
-| `src?`    | `string`               | `—`        | Image source; falls back to text or slots when loading fails.        |
-| `alt?`    | `string`               | `—`        | Alternative text; empty avatars are treated as decorative.           |
-| `name?`   | `string`               | `—`        | Display name used to derive fallback text (last two characters).     |
-| `size?`   | `AvatarSize \| number` | `'md'`     | Size token or pixel value; falls back to the global config, then md. |
-| `shape?`  | `AvatarShape`          | `'circle'` | Shape.                                                               |
-| `fit?`    | `AvatarFit`            | `'cover'`  | Image fit.                                                           |
-| `status?` | `AvatarStatus`         | `—`        | Presence dot; omitted when not provided.                             |
+| Prop           | Type                                     | Default    | Description                                                          |
+| -------------- | ---------------------------------------- | ---------- | -------------------------------------------------------------------- |
+| `src?`         | `string`                                 | `—`        | Image source; falls back to text or slots when loading fails.        |
+| `srcset?`      | `string`                                 | `—`        | Responsive image candidate set.                                      |
+| `sizes?`       | `string`                                 | `—`        | Responsive image sizes hint.                                         |
+| `draggable?`   | `boolean`                                | `—`        | Whether the image can be dragged.                                    |
+| `crossOrigin?` | `'anonymous' \| 'use-credentials' \| ''` | `—`        | Image cross-origin setting.                                          |
+| `loading?`     | `'eager' \| 'lazy'`                      | `—`        | Image loading strategy.                                              |
+| `alt?`         | `string`                                 | `—`        | Alternative text; empty avatars are treated as decorative.           |
+| `name?`        | `string`                                 | `—`        | Display name used to derive fallback text (last two characters).     |
+| `size?`        | `AvatarSize \| number`                   | `'md'`     | Size token or pixel value; falls back to the global config, then md. |
+| `shape?`       | `AvatarShape`                            | `'circle'` | Shape.                                                               |
+| `fit?`         | `AvatarFit`                              | `'cover'`  | Image fit.                                                           |
+| `status?`      | `AvatarStatus`                           | `—`        | Presence dot; omitted when not provided.                             |
+
+### Events
+
+| Event   | Payload          | Description                           |
+| ------- | ---------------- | ------------------------------------- |
+| `error` | `[event: Event]` | Emitted when the image fails to load. |
 
 ### Slots
 

@@ -1,5 +1,23 @@
 {
   "meta.title": "头像",
   "meta.description": "图片头像与文字回退，支持尺寸、形状与在线状态。",
-  "examples.FeaturesDemo": "图片填充方式"
+  "props.src": "图片地址；加载失败时回退到文字或插槽。",
+  "props.srcset": "响应式图片候选集。",
+  "props.sizes": "响应式图片尺寸提示。",
+  "props.draggable": "是否允许拖拽图片。",
+  "props.crossOrigin": "图片跨域策略。",
+  "props.loading": "图片加载优先级。",
+  "props.alt": "图片替代文本；为空时整块按装饰性内容处理。",
+  "props.name": "显示名称，用于无图时生成回退文字（取名称后两字）。",
+  "props.size": "尺寸档位或像素值；档位未传入时跟随全局配置，未配置回退 md。",
+  "props.shape": "形状。",
+  "props.fit": "图片填充方式。",
+  "props.status": "在线状态点；不传时不渲染。",
+  "events.error": "图片加载失败时触发。",
+  "slots.default": "无图片时的自定义内容。",
+  "slots.fallback": "图片失败或缺失时的回退内容。",
+  "slots.status": "自定义状态点。",
+  "examples.BasicDemo": "尺寸、形状与在线状态",
+  "examples.StatesDemo": "图片、文字回退与自定义插槽",
+  "examples.FeaturesDemo": "图片填充与回退"
 }

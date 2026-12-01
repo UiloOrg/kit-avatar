@@ -31,6 +31,31 @@ export interface Props {
    */
   src?: string;
   /**
+   * 响应式图片候选集。
+   * @en Responsive image candidate set.
+   */
+  srcset?: string;
+  /**
+   * 响应式图片尺寸提示。
+   * @en Responsive image sizes hint.
+   */
+  sizes?: string;
+  /**
+   * 是否允许拖拽图片。
+   * @en Whether the image can be dragged.
+   */
+  draggable?: boolean;
+  /**
+   * 图片跨域策略。
+   * @en Image cross-origin setting.
+   */
+  crossOrigin?: 'anonymous' | 'use-credentials' | '';
+  /**
+   * 图片加载优先级。
+   * @en Image loading strategy.
+   */
+  loading?: 'eager' | 'lazy';
+  /**
    * 图片替代文本；为空时整块按装饰性内容处理。
    * @en Alternative text; empty avatars are treated as decorative.
    */
@@ -65,6 +90,12 @@ export interface Props {
   status?: AvatarStatus;
 }
 
+/** 头像事件。 */
+export interface Emits {
+  /** 图片加载失败时触发。 */
+  error: [event: Event];
+}
+
 /** 头像插槽。 */
 export interface Slots {
   /** 无图片时的自定义内容。 */
@@ -82,12 +113,16 @@ import { computed, ref, watch } from 'vue';
 
 const props = withDefaults(defineProps<Props>(), {
   src: '',
+  srcset: '',
+  sizes: '',
   alt: '',
   name: '',
+  draggable: true,
   shape: 'circle',
   fit: 'cover',
   status: undefined,
 });
+const emit = defineEmits<Emits>();
 defineSlots<Slots>();
 
 const SIZE = { sm: 32, md: 40, lg: 56 } as const;
@@ -106,8 +141,10 @@ const showImage = computed(() => Boolean(props.src) && !failed.value);
 const hasAlt = computed(() => props.alt.trim().length > 0);
 const fallbackText = computed(() => {
   const name = props.name.trim();
-  if (!name) return '';
-  return name.length <= 2 ? name : name.slice(-2);
+  if (name) return name.length <= 2 ? name : name.slice(-2);
+  if (!failed.value) return '';
+  const alt = props.alt.trim();
+  return alt ? Array.from(alt)[0] : '';
 });
 const sizeClass = computed(
   () => `u-avatar--${typeof props.size === 'number' ? 'custom' : size.value}`,
@@ -126,6 +163,11 @@ const rootStyle = computed(() => ({
   width: `${dimension.value}px`,
   height: `${dimension.value}px`,
 }));
+
+const handleError = (event: Event): void => {
+  failed.value = true;
+  emit('error', event);
+};
 </script>
 
 <template>
@@ -139,9 +181,14 @@ const rootStyle = computed(() => ({
       v-if="showImage"
       class="u-avatar__image"
       :src="src"
-      :alt="alt"
+      :srcset="srcset || undefined"
+      :sizes="sizes || undefined"
+      :draggable="draggable"
+      :crossorigin="crossOrigin"
+      :loading="loading"
+      alt=""
       :style="{ objectFit: fit }"
-      @error="failed = true"
+      @error="handleError"
     />
     <slot v-else name="fallback">
       <span v-if="fallbackText" class="u-avatar__text">{{ fallbackText }}</span>

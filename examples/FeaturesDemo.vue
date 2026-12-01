@@ -6,5 +6,42 @@ const image =
 </script>
 
 <template>
-  <UAvatar :src="image" alt="示例头像" name="示例用户" fit="contain" />
+  <div class="example-stack">
+    <section class="demo-item">
+      <h3 class="demo-item__title">图片填充</h3>
+      <UAvatar :src="image" alt="示例头像" name="示例用户" fit="contain" />
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">加载失败回退</h3>
+      <UAvatar src="/broken.png" name="示例用户" alt="示例用户" />
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">alt 首字母回退</h3>
+      <UAvatar src="/broken.png" alt="Ada Lovelace" />
+    </section>
+  </div>
 </template>
+
+<style scoped>
+.example-stack {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--uilo-space-4);
+}
+
+.demo-item {
+  display: grid;
+  justify-items: start;
+  flex: 1 1 100%;
+  gap: var(--uilo-space-2);
+  min-width: 0;
+}
+
+.demo-item__title {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-13);
+  font-weight: var(--uilo-font-weight-medium);
+}
+</style>

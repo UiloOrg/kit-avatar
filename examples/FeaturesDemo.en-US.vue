@@ -6,5 +6,42 @@ const image =
 </script>
 
 <template>
-  <UAvatar :src="image" alt="Sample avatar" name="Sample user" fit="contain" />
+  <div class="example-stack">
+    <section class="demo-item">
+      <h3 class="demo-item__title">Image fit</h3>
+      <UAvatar :src="image" alt="Sample avatar" name="Sample user" fit="contain" />
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">Load error fallback</h3>
+      <UAvatar src="/broken.png" name="Sample user" alt="Sample user" />
+    </section>
+    <section class="demo-item">
+      <h3 class="demo-item__title">Alt initial fallback</h3>
+      <UAvatar src="/broken.png" alt="Ada Lovelace" />
+    </section>
+  </div>
 </template>
+
+<style scoped>
+.example-stack {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--uilo-space-4);
+}
+
+.demo-item {
+  display: grid;
+  justify-items: start;
+  flex: 1 1 100%;
+  gap: var(--uilo-space-2);
+  min-width: 0;
+}
+
+.demo-item__title {
+  margin: 0;
+  color: var(--uilo-color-text-secondary);
+  font-size: var(--uilo-font-size-13);
+  font-weight: var(--uilo-font-weight-medium);
+}
+</style>
