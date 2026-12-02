@@ -212,8 +212,8 @@ const handleError = (event: Event): void => {
   align-items: center;
   justify-content: center;
   overflow: visible;
-  background: var(--uilo-color-brand-600);
-  color: var(--uilo-color-white);
+  background: var(--uilo-color-action-primary);
+  color: var(--uilo-color-action-primary-fg);
   font-size: var(--uilo-font-size-13);
   font-weight: var(--uilo-font-weight-medium);
   line-height: var(--uilo-line-height-none);
