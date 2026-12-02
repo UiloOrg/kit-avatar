@@ -193,14 +193,14 @@ const avatar =
 
 | Prop           | Type                                     | Default    | Description                                                          |
 | -------------- | ---------------------------------------- | ---------- | -------------------------------------------------------------------- |
-| `src?`         | `string`                                 | `—`        | Image source; falls back to text or slots when loading fails.        |
-| `srcset?`      | `string`                                 | `—`        | Responsive image candidate set.                                      |
-| `sizes?`       | `string`                                 | `—`        | Responsive image sizes hint.                                         |
-| `draggable?`   | `boolean`                                | `—`        | Whether the image can be dragged.                                    |
+| `src?`         | `string`                                 | `''`       | Image source; falls back to text or slots when loading fails.        |
+| `srcset?`      | `string`                                 | `''`       | Responsive image candidate set.                                      |
+| `sizes?`       | `string`                                 | `''`       | Responsive image sizes hint.                                         |
+| `draggable?`   | `boolean`                                | `true`     | Whether the image can be dragged.                                    |
 | `crossOrigin?` | `'anonymous' \| 'use-credentials' \| ''` | `—`        | Image cross-origin setting.                                          |
 | `loading?`     | `'eager' \| 'lazy'`                      | `—`        | Image loading strategy.                                              |
-| `alt?`         | `string`                                 | `—`        | Alternative text; empty avatars are treated as decorative.           |
-| `name?`        | `string`                                 | `—`        | Display name used to derive fallback text (last two characters).     |
+| `alt?`         | `string`                                 | `''`       | Alternative text; empty avatars are treated as decorative.           |
+| `name?`        | `string`                                 | `''`       | Display name used to derive fallback text (last two characters).     |
 | `size?`        | `AvatarSize \| number`                   | `'md'`     | Size token or pixel value; falls back to the global config, then md. |
 | `shape?`       | `AvatarShape`                            | `'circle'` | Shape.                                                               |
 | `fit?`         | `AvatarFit`                              | `'cover'`  | Image fit.                                                           |

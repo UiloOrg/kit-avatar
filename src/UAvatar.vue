@@ -108,10 +108,10 @@ export interface Slots {
 </script>
 
 <script setup lang="ts">
-import { useComponentSize } from '@uilo/kit-config';
+import { useComponentSize, useComponentProps } from '@uilo/kit-config';
 import { computed, ref, watch } from 'vue';
 
-const props = withDefaults(defineProps<Props>(), {
+const rawProps = withDefaults(defineProps<Props>(), {
   src: '',
   srcset: '',
   sizes: '',
@@ -123,10 +123,15 @@ const props = withDefaults(defineProps<Props>(), {
   status: undefined,
 });
 const emit = defineEmits<Emits>();
+const props = useComponentProps('UAvatar', rawProps);
 defineSlots<Slots>();
 
 const SIZE = { sm: 32, md: 40, lg: 56 } as const;
-const size = useComponentSize(props as unknown as { size?: string }, ['sm', 'md', 'lg']);
+const resolvedSize = useComponentSize(
+  props as unknown as { size?: string },
+  ['sm', 'md', 'lg'],
+  'UAvatar',
+);
 
 const failed = ref(false);
 watch(
@@ -136,7 +141,9 @@ watch(
   },
 );
 
-const dimension = computed(() => (typeof props.size === 'number' ? props.size : SIZE[size.value]));
+const dimension = computed(() =>
+  typeof props.size === 'number' ? props.size : SIZE[resolvedSize.value],
+);
 const showImage = computed(() => Boolean(props.src) && !failed.value);
 const hasAlt = computed(() => props.alt.trim().length > 0);
 const fallbackText = computed(() => {
@@ -147,7 +154,7 @@ const fallbackText = computed(() => {
   return alt ? Array.from(alt)[0] : '';
 });
 const sizeClass = computed(
-  () => `u-avatar--${typeof props.size === 'number' ? 'custom' : size.value}`,
+  () => `u-avatar--${typeof props.size === 'number' ? 'custom' : resolvedSize.value}`,
 );
 const rootAttrs = computed<Record<string, string | boolean>>(() => {
   const attrs: Record<string, string | boolean> = {};

@@ -1,3 +1,5 @@
+import './components-default';
+
 export { default as UAvatar } from './UAvatar.vue';
 export type {
   Props as AvatarProps,
