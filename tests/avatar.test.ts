@@ -68,13 +68,13 @@ describe('UAvatar', () => {
 
   it('尺寸档位映射到 32 / 40 / 56px，也支持像素值', () => {
     expect((mount(UAvatar, { props: { size: 'sm' } }).element as HTMLElement).style.width).toBe(
-      '32px',
+      'calc(32 * var(--uilo-unit))',
     );
     expect((mount(UAvatar, { props: { size: 'lg' } }).element as HTMLElement).style.width).toBe(
-      '56px',
+      'calc(56 * var(--uilo-unit))',
     );
     expect((mount(UAvatar, { props: { size: 72 } }).element as HTMLElement).style.width).toBe(
-      '72px',
+      'calc(72 * var(--uilo-unit))',
     );
   });
 
@@ -102,6 +102,6 @@ describe('UAvatar', () => {
     });
     const root = wrapper.find('.u-avatar');
     expect(root.classes()).toContain('u-avatar--lg');
-    expect(root.attributes('style')).toContain('56px');
+    expect(root.attributes('style')).toContain('calc(56 * var(--uilo-unit))');
   });
 });

@@ -167,8 +167,8 @@ const rootAttrs = computed<Record<string, string | boolean>>(() => {
   return attrs;
 });
 const rootStyle = computed(() => ({
-  width: `${dimension.value}px`,
-  height: `${dimension.value}px`,
+  width: `calc(${dimension.value} * var(--uilo-unit))`,
+  height: `calc(${dimension.value} * var(--uilo-unit))`,
 }));
 
 const handleError = (event: Event): void => {
