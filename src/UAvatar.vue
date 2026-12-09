@@ -109,6 +109,7 @@ export interface Slots {
 
 <script setup lang="ts">
 import { useComponentSize, useComponentProps } from '@uilo/kit-config';
+import { px } from '@uilo/kit-unit';
 import { computed, ref, watch } from 'vue';
 
 const rawProps = withDefaults(defineProps<Props>(), {
@@ -167,8 +168,8 @@ const rootAttrs = computed<Record<string, string | boolean>>(() => {
   return attrs;
 });
 const rootStyle = computed(() => ({
-  width: `calc(${dimension.value} * var(--uilo-unit))`,
-  height: `calc(${dimension.value} * var(--uilo-unit))`,
+  width: px(dimension.value),
+  height: px(dimension.value),
 }));
 
 const handleError = (event: Event): void => {
