@@ -95,6 +95,17 @@ describe('UAvatar', () => {
     expect(wrapper.text()).toContain('自定义状态');
   });
 
+  it('src 变化后重置失败态并重新显示图片', async () => {
+    const wrapper = mount(UAvatar, { props: { src: '/broken.png', name: '陈晨' } });
+    await wrapper.find('img').trigger('error');
+    expect(wrapper.find('img').exists()).toBe(false);
+
+    await wrapper.setProps({ src: image });
+    expect(wrapper.find('img').exists()).toBe(true);
+    expect(wrapper.find('img').attributes('src')).toBe(image);
+    expect(wrapper.find('.u-avatar__text').exists()).toBe(false);
+  });
+
   it('未显式传 size 时跟随全局配置', () => {
     const wrapper = mount(UiloConfigProvider, {
       props: { config: { size: 'lg' } },
