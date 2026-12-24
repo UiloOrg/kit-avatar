@@ -12,7 +12,6 @@
 图片头像与文字回退，支持尺寸、形状与在线状态。
 
 - 分类：基础
-- 起始版本：0.1.0
 - 仓库：[UiloOrg/kit-avatar](https://github.com/UiloOrg/kit-avatar)
 - 文档：[uiloorg.github.io/kit/zh-CN/components/avatar](https://uiloorg.github.io/kit/zh-CN/components/avatar)
 

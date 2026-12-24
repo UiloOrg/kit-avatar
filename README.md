@@ -12,7 +12,6 @@ English | [简体中文](https://github.com/UiloOrg/kit-avatar/blob/main/README.
 Image avatar with text fallback, sizes, shapes and presence.
 
 - Category: Basic
-- Since: 0.1.0
 - Repository: [UiloOrg/kit-avatar](https://github.com/UiloOrg/kit-avatar)
 - Documentation: [uiloorg.github.io/kit/components/avatar](https://uiloorg.github.io/kit/components/avatar)
 
