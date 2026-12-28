@@ -195,34 +195,34 @@ const avatar =
 
 ### Props
 
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `src?` | `string` | `''` | Image source; falls back to text or slots when loading fails. |
-| `srcset?` | `string` | `''` | Responsive image candidate set. |
-| `sizes?` | `string` | `''` | Responsive image sizes hint. |
-| `draggable?` | `boolean` | `true` | Whether the image can be dragged. |
-| `crossOrigin?` | `'anonymous' \| 'use-credentials' \| ''` | `—` | Image cross-origin setting. |
-| `loading?` | `'eager' \| 'lazy'` | `—` | Image loading strategy. |
-| `alt?` | `string` | `''` | Alternative text; empty avatars are treated as decorative. |
-| `name?` | `string` | `''` | Display name used to derive fallback text (last two characters). |
-| `size?` | `AvatarSize \| number` | `'md'` | Size token or pixel value; falls back to the global config, then md. |
-| `shape?` | `AvatarShape` | `'circle'` | Shape. |
-| `fit?` | `AvatarFit` | `'cover'` | Image fit. |
-| `status?` | `AvatarStatus` | `—` | Presence dot; omitted when not provided. |
+| Prop           | Type                                     | Default    | Description                                                          |
+| -------------- | ---------------------------------------- | ---------- | -------------------------------------------------------------------- |
+| `src?`         | `string`                                 | `''`       | Image source; falls back to text or slots when loading fails.        |
+| `srcset?`      | `string`                                 | `''`       | Responsive image candidate set.                                      |
+| `sizes?`       | `string`                                 | `''`       | Responsive image sizes hint.                                         |
+| `draggable?`   | `boolean`                                | `true`     | Whether the image can be dragged.                                    |
+| `crossOrigin?` | `'anonymous' \| 'use-credentials' \| ''` | `—`        | Image cross-origin setting.                                          |
+| `loading?`     | `'eager' \| 'lazy'`                      | `—`        | Image loading strategy.                                              |
+| `alt?`         | `string`                                 | `''`       | Alternative text; empty avatars are treated as decorative.           |
+| `name?`        | `string`                                 | `''`       | Display name used to derive fallback text (last two characters).     |
+| `size?`        | `AvatarSize \| number`                   | `'md'`     | Size token or pixel value; falls back to the global config, then md. |
+| `shape?`       | `AvatarShape`                            | `'circle'` | Shape.                                                               |
+| `fit?`         | `AvatarFit`                              | `'cover'`  | Image fit.                                                           |
+| `status?`      | `AvatarStatus`                           | `—`        | Presence dot; omitted when not provided.                             |
 
 ### Events
 
-| Event | Payload | Description |
-| --- | --- | --- |
+| Event   | Payload          | Description                           |
+| ------- | ---------------- | ------------------------------------- |
 | `error` | `[event: Event]` | Emitted when the image fails to load. |
 
 ### Slots
 
-| Slot | Payload | Description |
-| --- | --- | --- |
-| `default` | — | Custom content when no image is shown. |
-| `fallback` | — | Fallback content when the image is missing or failed. |
-| `status` | — | Custom presence indicator. |
+| Slot       | Payload | Description                                           |
+| ---------- | ------- | ----------------------------------------------------- |
+| `default`  | —       | Custom content when no image is shown.                |
+| `fallback` | —       | Fallback content when the image is missing or failed. |
+| `status`   | —       | Custom presence indicator.                            |
 
 ### Type definitions
 
@@ -231,7 +231,7 @@ const avatar =
 Avatar size, corresponding to 32 / 40 / 56px.
 
 ```ts
-'sm' | 'md' | 'lg'
+'sm' | 'md' | 'lg';
 ```
 
 #### `AvatarShape`
@@ -239,7 +239,7 @@ Avatar size, corresponding to 32 / 40 / 56px.
 Avatar shape.
 
 ```ts
-'circle' | 'square'
+'circle' | 'square';
 ```
 
 #### `AvatarFit`
@@ -247,7 +247,7 @@ Avatar shape.
 Image fit.
 
 ```ts
-'cover' | 'contain' | 'fill' | 'none'
+'cover' | 'contain' | 'fill' | 'none';
 ```
 
 #### `AvatarStatus`
@@ -255,5 +255,5 @@ Image fit.
 Avatar online status.
 
 ```ts
-'online' | 'offline' | 'busy'
+'online' | 'offline' | 'busy';
 ```

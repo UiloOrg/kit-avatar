@@ -195,34 +195,34 @@ const avatar =
 
 ### 属性
 
-| 属性 | 类型 | 默认值 | 说明 |
-| --- | --- | --- | --- |
-| `src?` | `string` | `''` | 图片地址；加载失败时回退到文字或插槽。 |
-| `srcset?` | `string` | `''` | 响应式图片候选集。 |
-| `sizes?` | `string` | `''` | 响应式图片尺寸提示。 |
-| `draggable?` | `boolean` | `true` | 是否允许拖拽图片。 |
-| `crossOrigin?` | `'anonymous' \| 'use-credentials' \| ''` | `—` | 图片跨域策略。 |
-| `loading?` | `'eager' \| 'lazy'` | `—` | 图片加载优先级。 |
-| `alt?` | `string` | `''` | 图片替代文本；为空时整块按装饰性内容处理。 |
-| `name?` | `string` | `''` | 显示名称，用于无图时生成回退文字（取名称后两字）。 |
-| `size?` | `AvatarSize \| number` | `'md'` | 尺寸档位或像素值；档位未传入时跟随全局配置，未配置回退 md。 |
-| `shape?` | `AvatarShape` | `'circle'` | 形状。 |
-| `fit?` | `AvatarFit` | `'cover'` | 图片填充方式。 |
-| `status?` | `AvatarStatus` | `—` | 在线状态点；不传时不渲染。 |
+| 属性           | 类型                                     | 默认值     | 说明                                                        |
+| -------------- | ---------------------------------------- | ---------- | ----------------------------------------------------------- |
+| `src?`         | `string`                                 | `''`       | 图片地址；加载失败时回退到文字或插槽。                      |
+| `srcset?`      | `string`                                 | `''`       | 响应式图片候选集。                                          |
+| `sizes?`       | `string`                                 | `''`       | 响应式图片尺寸提示。                                        |
+| `draggable?`   | `boolean`                                | `true`     | 是否允许拖拽图片。                                          |
+| `crossOrigin?` | `'anonymous' \| 'use-credentials' \| ''` | `—`        | 图片跨域策略。                                              |
+| `loading?`     | `'eager' \| 'lazy'`                      | `—`        | 图片加载优先级。                                            |
+| `alt?`         | `string`                                 | `''`       | 图片替代文本；为空时整块按装饰性内容处理。                  |
+| `name?`        | `string`                                 | `''`       | 显示名称，用于无图时生成回退文字（取名称后两字）。          |
+| `size?`        | `AvatarSize \| number`                   | `'md'`     | 尺寸档位或像素值；档位未传入时跟随全局配置，未配置回退 md。 |
+| `shape?`       | `AvatarShape`                            | `'circle'` | 形状。                                                      |
+| `fit?`         | `AvatarFit`                              | `'cover'`  | 图片填充方式。                                              |
+| `status?`      | `AvatarStatus`                           | `—`        | 在线状态点；不传时不渲染。                                  |
 
 ### 事件
 
-| 事件 | 参数 | 说明 |
-| --- | --- | --- |
+| 事件    | 参数             | 说明                 |
+| ------- | ---------------- | -------------------- |
 | `error` | `[event: Event]` | 图片加载失败时触发。 |
 
 ### 插槽
 
-| 插槽 | 参数 | 说明 |
-| --- | --- | --- |
-| `default` | — | 无图片时的自定义内容。 |
-| `fallback` | — | 图片失败或缺失时的回退内容。 |
-| `status` | — | 自定义状态点。 |
+| 插槽       | 参数 | 说明                         |
+| ---------- | ---- | ---------------------------- |
+| `default`  | —    | 无图片时的自定义内容。       |
+| `fallback` | —    | 图片失败或缺失时的回退内容。 |
+| `status`   | —    | 自定义状态点。               |
 
 ### 类型定义
 
@@ -231,7 +231,7 @@ const avatar =
 头像尺寸档位，对应 32 / 40 / 56px。
 
 ```ts
-'sm' | 'md' | 'lg'
+'sm' | 'md' | 'lg';
 ```
 
 #### `AvatarShape`
@@ -239,7 +239,7 @@ const avatar =
 头像形状。
 
 ```ts
-'circle' | 'square'
+'circle' | 'square';
 ```
 
 #### `AvatarFit`
@@ -247,7 +247,7 @@ const avatar =
 图片填充方式。
 
 ```ts
-'cover' | 'contain' | 'fill' | 'none'
+'cover' | 'contain' | 'fill' | 'none';
 ```
 
 #### `AvatarStatus`
@@ -255,5 +255,5 @@ const avatar =
 头像在线状态。
 
 ```ts
-'online' | 'offline' | 'busy'
+'online' | 'offline' | 'busy';
 ```
